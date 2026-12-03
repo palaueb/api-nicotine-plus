@@ -210,6 +210,8 @@ assert_http_and_json "GET /search/results (latest)" "GET" "/search/results" "200
 assert_http_and_json "GET /search/results?limit=10&offset=0" "GET" "/search/results?limit=10&offset=0" "200" "data.get('limit') == 10 and data.get('offset') == 0 and isinstance(data.get('items'), list)"
 assert_http_and_json "GET /search/results?token=999999999 (-> 400)" "GET" "/search/results?token=999999999" "400" "'error' in data"
 
+assert_http_and_json "POST /search/close (missing token -> 400)" "POST" "/search/close" "400" "'error' in data" '{}'
+assert_http_and_json "POST /search/close (unknown token -> ok)" "POST" "/search/close" "200" "data.get('ok') is True" '{"token":999999999}'
 assert_http_and_json "POST /downloads/enqueue (missing fields -> 400)" "POST" "/downloads/enqueue" "400" "'error' in data" '{}'
 assert_http_and_json "POST /search/download (missing index -> 400)" "POST" "/search/download" "400" "'error' in data" '{"token":12345}'
 assert_http_and_json "POST /search/download (unknown token -> 400)" "POST" "/search/download" "400" "'error' in data" '{"token":999999999,"index":0}'

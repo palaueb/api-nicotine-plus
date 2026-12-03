@@ -619,6 +619,43 @@ Any unknown `GET` or `POST` path returns:
 {"error":"Unknown endpoint: /your/path"}
 ```
 
+## 8.12 POST /search/close
+
+Closes the Nicotine+ search tab for a search token. Cached API results for that token are kept, so
+`GET /search/results` and `POST /search/download` keep working afterwards. Useful for scripts that run many
+searches and do not want to leave a tab open for each one.
+
+### Postman Request
+
+- Method: `POST`
+- URL: `{{baseUrl}}/search/close`
+- Body (raw JSON):
+
+```json
+{
+  "token": 12345
+}
+```
+
+### Body Fields
+
+- `token` (int, required)
+
+### 200 Response
+
+```json
+{
+  "ok": true,
+  "token": 12345
+}
+```
+
+Closing a token that is not an open search is a no-op and still returns `ok`.
+
+### Common 400 Errors
+
+- `token must be an integer`
+
 ## 9. Supported vs Not Supported
 
 Supported:

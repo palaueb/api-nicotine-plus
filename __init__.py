@@ -257,6 +257,9 @@ class Plugin(BasePlugin):
                     )
                     return result
 
+                if route == "/search/close":
+                    return plugin._call_main_thread(plugin._close_search, payload.get("token"))
+
                 if route == "/downloads/enqueue":
                     return plugin._call_main_thread(
                         plugin._enqueue_download_api,
@@ -432,6 +435,16 @@ class Plugin(BasePlugin):
             "users": users,
             "switch_page": bool(switch_page),
         }
+
+    def _close_search(self, token):
+        try:
+            token = int(token)
+        except (TypeError, ValueError) as error:
+            raise ValueError("token must be an integer") from error
+
+        # Closes the Nicotine+ search tab only; cached API results are kept.
+        self.core.search.remove_search(token)
+        return {"ok": True, "token": token}
 
     def _touch_search_token(self, token):
         if token in self._search_cache_order:
