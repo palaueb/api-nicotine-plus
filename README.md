@@ -21,6 +21,7 @@ Nicotine+ plugin that exposes a local REST API.
 - `GET /downloads/users`
 - `POST /downloads/enqueue`
 - `POST /search/download`
+- `POST /search/close`
 
 ## Complete API Documentation
 
@@ -50,6 +51,10 @@ curl -X POST http://127.0.0.1:12339/downloads/enqueue \
 curl -X POST http://127.0.0.1:12339/search/download \
   -H 'Content-Type: application/json' \
   -d '{"token":12345,"index":0}'
+
+curl -X POST http://127.0.0.1:12339/search/close \
+  -H 'Content-Type: application/json' \
+  -d '{"token":12345}'
 
 curl 'http://127.0.0.1:12339/uploads/users?active_only=true'
 
